@@ -198,7 +198,8 @@ public class Options {
             sb.append("                 ").append(p.description).append('\n');
             if (!p.defaultValue.isEmpty()) sb.append("                 Default: ").append(p.defaultValue).append('\n');
         }
-        sb.append("\nEOLCleaner.jar must be in the same folder as BackupFileComparator.jar.");
+        sb.append("\nEOLCleaner.jar must be in the same folder as BackupFileComparator.jar.")
+          .append("\n\nAuthor: ").append(ComparatorGui.AUTHOR).append(" - ").append(ComparatorGui.AUTHOR_LINK);
         return sb.toString();
     }
 }

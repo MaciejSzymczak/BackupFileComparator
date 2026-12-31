@@ -1,8 +1,6 @@
 # Backup File Comparator
 
-Restores data that was overwritten by mistake.
-
-The tool compares a **backup** CSV file (an older export) with the **current data** CSV file (a fresh export of the same object). It writes a **correction file**: for every record, the columns that changed, with the current (`NEW_`) and the backup (`OLD_`) value. Load that file with Data Loader to put the old values back.
+The tool compares a **backup** CSV file (an older export) with the **current data** CSV file (a fresh export of the same object). It writes a **correction file**: for every record, the columns that changed, with the current (`NEW_`) and the backup (`OLD_`) value. The correction file can be used to restore data that was overwritten by mistake: load it with Data Loader to put the old values back.
 
 Any CSV file with an `Id` column works: Salesforce Data Loader exports, OwnBackup exports, and similar. The files are streamed, so backups with millions of records are fine.
 
@@ -16,6 +14,7 @@ Any CSV file with an `Id` column works: Salesforce Data Loader exports, OwnBacku
 - [Restoring the values with Data Loader](#restoring-the-values-with-data-loader)
 - [Details](#details)
 - [Developing: Eclipse, VS Code, build](#developing-eclipse-vs-code-build)
+- [Author](#author)
 
 ## How it works
 
@@ -58,11 +57,14 @@ Double-click `BackupFileComparator.jar`, or run it without parameters:
 java -jar BackupFileComparator.jar
 ```
 
+![The Backup File Comparator window](docs/window.png)
+
 The window has one field per parameter, each with a short explanation. Use **Browse...** to pick a file, then click **Run comparison**. The program output appears at the bottom.
 
 - **Copy command line**: copies the same run as a command, for scripts.
 - **Open folder**: opens the output folder.
 - **Defaults**: resets every field.
+- **About / contact**: shows the author and the contact link.
 
 The window remembers the last values you used.
 
@@ -239,3 +241,7 @@ The project needs no build tool: the plain Java sources are in `src/` (default p
 ### Build the jar
 
 Run `build.cmd` from a command prompt, or in VS Code use **Terminal > Run Build Task**. It compiles `src/` and creates `BackupFileComparator.jar`. It needs `javac` and `jar` from a JDK 11+, either on the `PATH` or under `JAVA_HOME`.
+
+## Author
+
+**Maciej Szymczak**: [LinkedIn](https://www.linkedin.com/in/maciej-szymczak-a818a011/)

@@ -18,6 +18,7 @@ import java.awt.event.WindowEvent;
 import java.io.ByteArrayOutputStream;
 import java.io.OutputStream;
 import java.io.PrintStream;
+import java.net.URI;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.InvalidPathException;
@@ -29,6 +30,7 @@ import java.util.prefs.Preferences;
 
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
+import javax.swing.JEditorPane;
 import javax.swing.JFileChooser;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
@@ -43,6 +45,7 @@ import javax.swing.SwingUtilities;
 import javax.swing.SwingWorker;
 import javax.swing.UIManager;
 import javax.swing.border.EmptyBorder;
+import javax.swing.event.HyperlinkEvent;
 import javax.swing.filechooser.FileNameExtensionFilter;
 
 /**
@@ -54,6 +57,8 @@ public class ComparatorGui extends JFrame {
     private static final long serialVersionUID = 1L;
     private static final Preferences PREFS = Preferences.userRoot().node("BackupFileComparator");
     private static final Color NOTE_COLOR = new Color(0x5c, 0x5c, 0x5c);
+    static final String AUTHOR = "Maciej Szymczak";
+    static final String AUTHOR_LINK = "https://www.linkedin.com/in/maciej-szymczak-a818a011/";
 
     private enum Browse { NONE, FOLDER, OPEN, SAVE }
 
@@ -118,6 +123,9 @@ public class ComparatorGui extends JFrame {
         buttons.add(copyButton);
         buttons.add(openButton);
         buttons.add(defaultsButton);
+        JButton aboutButton = new JButton("About / contact");
+        aboutButton.addActionListener(e -> showAbout());
+        buttons.add(aboutButton);
 
         FormPanel top = new FormPanel();
         top.add(form, BorderLayout.NORTH);
@@ -410,6 +418,37 @@ public class ComparatorGui extends JFrame {
         if (JOptionPane.showConfirmDialog(this, "Set every field to its default value?", "Defaults",
                 JOptionPane.OK_CANCEL_OPTION) != JOptionPane.OK_OPTION) return;
         for (Map.Entry<Options.Param, JTextField> e : fields.entrySet()) e.getValue().setText(e.getKey().defaultValue);
+    }
+
+    /** The author and the contact (LinkedIn); the link opens in the browser. */
+    private void showAbout() {
+        JEditorPane text = new JEditorPane("text/html", "<html><body style='font-family:sans-serif; font-size:11pt'>"
+                + "<b style='font-size:13pt'>Backup File Comparator</b><br/><br/>"
+                + "Compares a backup CSV file with the current data CSV file and writes a correction file<br/>"
+                + "that can be used to restore data that was overwritten by mistake.<br/><br/>"
+                + "Author: <b>" + AUTHOR + "</b><br/>"
+                + "Contact: <a href='" + AUTHOR_LINK + "'>" + AUTHOR_LINK + "</a>"
+                + "</body></html>");
+        text.setEditable(false);
+        text.setOpaque(false);
+        text.putClientProperty(JEditorPane.HONOR_DISPLAY_PROPERTIES, Boolean.TRUE);
+        text.addHyperlinkListener(e -> {
+            if (e.getEventType() == HyperlinkEvent.EventType.ACTIVATED) openLink(e.getURL() != null ? e.getURL().toString() : AUTHOR_LINK);
+        });
+        Object[] options = { "Open LinkedIn", "Close" };
+        int choice = JOptionPane.showOptionDialog(this, text, "About / contact", JOptionPane.DEFAULT_OPTION,
+                JOptionPane.INFORMATION_MESSAGE, null, options, options[1]);
+        if (choice == 0) openLink(AUTHOR_LINK);
+    }
+
+    private void openLink(String url) {
+        try {
+            Desktop.getDesktop().browse(new URI(url));
+        } catch (Exception ex) {
+            Toolkit.getDefaultToolkit().getSystemClipboard().setContents(new StringSelection(url), null);
+            JOptionPane.showMessageDialog(this, "Could not open the browser. The link is copied to the clipboard:\n" + url,
+                    "About / contact", JOptionPane.WARNING_MESSAGE);
+        }
     }
 
     private void loadPrefs() {
