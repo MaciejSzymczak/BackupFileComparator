@@ -1,6 +1,6 @@
 # Backup File Comparator
 
-The tool compares a **backup** CSV file (an older export) with the **current data** CSV file (a fresh export of the same object). It writes a **correction file**: for every record, the columns that changed, with the current (`NEW_`) and the backup (`OLD_`) value. The correction file can be used to restore data that was overwritten by mistake: load it with Data Loader to put the old values back.
+The tool compares a **backup** CSV file (an older export, typically a huge file with a full data export produced by a tool like OwnBackup) with the **current data** CSV file (a fresh export of the same object). It writes a **correction file**: for every record, the columns that changed, with the current (`NEW_`) and the backup (`OLD_`) value. The correction file can be used to restore data that was overwritten by mistake: load it with Data Loader to put the old values back.
 
 Any CSV file with an `Id` column works: Salesforce Data Loader exports, OwnBackup exports, and similar. The files are streamed, so backups with millions of records are fine.
 
