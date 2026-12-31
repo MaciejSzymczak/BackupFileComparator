@@ -1,0 +1,4 @@
+"ID","LastModifiedById","LastModifiedDate","Differences","NEW_Name","OLD_Name","NEW_Phone","OLD_Phone","NEW_Industry","OLD_Industry"
+"001000000000001AAA","005000000000009AAA","2026-05-13T10:15:00.000Z","Phone","N/A","Alpha Ltd","+44 20 9999 9999","+44 20 1111 1111","N/A","Media"
+"NO_CHANGES_001000000000002AAA","005000000000001AAA","2026-05-10T08:00:00.000Z","","N/A","Beta GmbH","N/A","+49 30 2222 2222","N/A","Finance"
+"001000000000003AAA","005000000000009AAA","2026-05-13T10:15:00.000Z","Name Industry","Gamma Group SA","Gamma SA","N/A","+33 1 3333 3333","Wholesale","Retail"

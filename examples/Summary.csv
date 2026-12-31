@@ -1,0 +1,7 @@
+Run,Role,File,Records
+1,INPUT1_BACKUP,"Backup.csv",4
+1,INPUT2_CHECKIDS,"CheckIds.csv",4
+1,INPUT3_CURRENT_DATA,"Current.csv",5
+1,OUTPUT1_CORRECTION,"Correction.csv",3
+1,OUTPUT2_REDUNDANT_IN_BACKUP,"RedundantInBackup.csv",1
+1,OUTPUT3_MISSING_IN_BACKUP,"MissingInBackup.csv",1

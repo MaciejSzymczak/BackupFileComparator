@@ -1,0 +1,5 @@
+# compiled classes (Eclipse / VS Code) and the temporary build folder
+bin/
+build/
+# temporary copies made by EOLCleaner during a run
+*.noeol

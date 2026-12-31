@@ -1,0 +1,20 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Backup File Comparator (window)",
+            "request": "launch",
+            "mainClass": "BackupFileComparator",
+            "projectName": "Backup File Comparator"
+        },
+        {
+            "type": "java",
+            "name": "Backup File Comparator (example, command line)",
+            "request": "launch",
+            "mainClass": "BackupFileComparator",
+            "projectName": "Backup File Comparator",
+            "args": "--dir examples --backup Backup.csv --checkIds CheckIds.csv --current Current.csv"
+        }
+    ]
+}
